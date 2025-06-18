@@ -1,0 +1,22 @@
+MTA Crypto
+
+Submitted by:  
+Yuval Rauser  
+Bar Haham
+
+Description:  
+Multithreaded program where one thread encrypts a password and multiple threads try to decrypt it using brute force.
+
+Usage:  
+./ex3 -n <num_decrypters> -l <password_length> [-t <timeout>]  
+Password length must be a multiple of 8.
+
+Build:  
+make
+
+Clean:  
+make clean
+
+Dependencies:  
+Install the lecturer's library before running:  
+sudo dpkg --install mta-utils-dev.deb
