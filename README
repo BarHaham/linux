@@ -1,0 +1,24 @@
+# MTA Cryptography System - Assignment 3
+Yuval Rauser
+Bar Haham
+
+This project implements a cryptography system using Docker containers. It includes one Encrypter server and multiple Decrypter clients communicating via Named Pipes (FIFOs). The Encrypter generates random passwords, encrypts them, and sends them to the Decrypters, which attempt to decrypt and report success.
+## Prerequisites
+Before running the project, make sure you have:
+1. Docker installed and running on your system.
+2. The mta-utils-dev-x86_64.deb library file. Place this file in the root of the project directory (same level as launcher.sh).
+## How to Run
+1. Open a terminal in the project directory.
+2. Make sure the launcher script has execution permissions: `chmod +x launcher.sh` 
+3. Run the system by specifying the number of decrypters: `./launcher.sh <number_of_decrypters>` 
+Example: `./launcher.sh 3` This will build the Docker images and start one Encrypter container and the specified number of Decrypter containers.
+4. Verify that the containers are running: `docker ps`
+5. View Encrypter logs: `sudo docker exec -it <encrypter_container_name> bash` then `tail -f /var/log/mtacrypt.log`
+6. View Decrypter logs: `sudo docker exec -it <decrypter_container_name> bash` then `tail -f /var/log/mtacrypt.log`
+## Docker Hub Images
+Encrypter: [https://hub.docker.com/r/yuvalrauser/mta_crypt_encrypter]
+Decrypter: [https://hub.docker.com/r/yuvalrauser/mta_crypt_decrypter]
+You can pull the images directly without building locally: 
+`docker pull yuvalrauser/mta_crypt_encrypter`
+`docker pull yuvalrauser/mta_crypt_decrypter`
+
